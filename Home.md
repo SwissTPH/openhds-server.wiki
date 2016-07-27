@@ -29,9 +29,9 @@ Prerequisite Software
         In the command prompt, type: echo %JAVA_HOME%
             It should output the path that was placed in the Variable Value field
 
-``` Microsoft Windows XP [Version 5.1.2600] (C) Copyright 1985-2001 Microsoft Corp.
+ Microsoft Windows XP [Version 5.1.2600] (C) Copyright 1985-2001 Microsoft Corp.
 
-C:\Documents and Settings\Dave>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 ```
+C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 ```
 
     Install Maven (Last tested version was Maven 3.0.4)
         Follow the installation instructions
