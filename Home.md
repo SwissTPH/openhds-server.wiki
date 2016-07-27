@@ -1,4 +1,4 @@
-Developer Guide
+**Developer Guide**
 
 This page provides instructions for working with the OpenHDS source code with Eclipse.
 
@@ -7,15 +7,15 @@ This page provides instructions for working with the OpenHDS source code with Ec
     Debugging with Eclipse
     Database Access
 
-Checkout OpenHDS Source Code
+**Checkout OpenHDS Source Code**
 Windows Host
 
     Install a Git client, we recommend: msysgit
         If you are not familiar with Git or version control systems (VCS), please take the time to review the Git documentation at http://git-scm.com/documentation
     If you installed msysgit, open the Git Bash shell
-    Clone the OpenHDS core repository: git clone https://code.google.com/p/openhds/
+    Clone the OpenHDS core repository: git clone https://github.com/SwissTPH/openhds-server
 
-Prerequisite Software
+**Prerequisite Software**
 
     Install Java SE JDK 7
         Make sure you install the JDKand not the JRE.
@@ -31,13 +31,13 @@ Prerequisite Software
 
  Microsoft Windows XP [Version 5.1.2600] (C) Copyright 1985-2001 Microsoft Corp.
 
-C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 ```
+C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 
 
     Install Maven (Last tested version was Maven 3.0.4)
         Follow the installation instructions
         Requires JAVA_HOME environment variable to be set
 
-Configure database
+**Configure database**
 
 Update the web/src/main/resources/database.properties file. The web/src/main/webapp/getting-started/database-configuration.pdf document documents this.
 Build project
