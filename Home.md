@@ -36,7 +36,7 @@ It should output the path that was placed in the Variable Value field:
 
     C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 
 
-Install Maven (Last tested version was Maven 3.0.4)
+Install Maven (Last tested version was Maven 3.3.9)
 * Follow the [installation instructions](https://maven.apache.org/install.html) 
 * Requires JAVA_HOME environment variable to be set
 
@@ -62,13 +62,15 @@ Using an IDE such as Eclipse isn't strictly required, but it is highly recommend
 * Configure Eclipse Workspace for Maven
 * Make eclipse workspace aware of your local maven repository
 
-    mvn eclipse:configure-workspace -Declipse.workspace=""
+    mvn eclipse:configure-workspace -Declipse.workspace="PATH_TO_YOUR_WORKSPACE"
+
+*(you can also do this from within Eclipse, File->Switch Workspace)
 
 Note: For details on the Maven Eclipse plugin, check out http://maven.apache.org/plugins/maven-eclipse-plugin/index.html 
 
 * Import Projects into Eclipse
 * File -> Import -> Maven -> Existing Maven Projects
-* Browse and select the OpenHDS Folder you checked out the source code to
+* Browse and select the OpenHDS-server folder you checked out the source code to
 * Uncheck copy projects into workspace
 * Verify all projects are checked and click Finish
 
@@ -84,11 +86,12 @@ You can configure the project to run in debug mode
             select Browse File System...
             Browse the the directory where you installed Maven
             Open the bin folder inside your Maven directory
-            Select, and Open mvnDebug.bat
+            Select, and Open mvnDebug.cmd
         (Linux)
             enter which mvnDebug in a shell
             this should give you the full path (assuming maven is installed and added to your PATH variable)
             copy the result to the location field
+
         In the Working Directory field, select Browse Workspace...
         Select the web project and hit OK
         Under the Arguments field, type: clean jetty:run
