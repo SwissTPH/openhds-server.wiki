@@ -114,16 +114,16 @@ It's often helpful to have access to the database when you are developing to ver
 
 2) You can use the H2 in-memory database, and the H2 console to interact with the database.
 
-    Download the H2 database zip from http://www.h2database.com/html/main.html
-    Unzip the contents
-    Open the folder where you unzipped the contents, you should see a bin folder
-    In the bin folder, double click the h2-1.x.xxx.jar file (x.xxx will be replaced by numbers)
-    In the OpenHDS web project folder, edit the file: src/main/resources/database.properties
-    Change the contents of the file to look like: dbDriver=org.h2.Driver hibernateExport=create dbUser=sa hibernateShowSql=true dbUrl=jdbc:h2:tcp://localhost/mem:openhds dbType=H2 dbPass= hibernateDialect=
-    Start the H2 console: On Windows, a Yellow icon will appear near the clock. Right click and select H2 Console
-    Change the JDBC URL to jdbc:h2:tcp://localhost/mem:openhds
-    Hit Connect
-    You should now be presented with the H2 Console
+* Download the H2 database zip from http://www.h2database.com/html/main.html
+* Unzip the contents
+* Open the folder where you unzipped the contents, you should see a bin folder
+* In the bin folder, double click the h2-1.x.xxx.jar file (x.xxx will be replaced by numbers)
+* In the OpenHDS web project folder, edit the file: src/main/resources/database.properties
+* Change the contents of the file to look like: dbDriver=org.h2.Driver hibernateExport=create dbUser=sa hibernateShowSql=true dbUrl=jdbc:h2:tcp://localhost/mem:openhds dbType=H2 dbPass= hibernateDialect=
+* Start the H2 console: On Windows, a Yellow icon will appear near the clock. Right click and select H2 Console
+* Change the JDBC URL to jdbc:h2:tcp://localhost/mem:openhds
+* Hit Connect
+* You should now be presented with the H2 Console
 
 Now open http://localhost:8080/openhds2/ in a web browser, and log in as admin (default password is test).
 
