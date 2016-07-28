@@ -1,5 +1,3 @@
-**Developer Guide**
-
 This page provides instructions for working with the OpenHDS source code with Eclipse.
 
 *         How to get the OpenHDS-server source code
