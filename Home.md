@@ -78,10 +78,10 @@ Debugging with Eclipse
 
 You can configure the project to run in debug mode
 
-    Run -> External Tools -> External Tools Configurations..
-        Right click Program from the left menu, and select New from context menu
-        Provide a name for the configuration
-        In the Location field, enter the path to mvnDebug:
+* Run -> External Tools -> External Tools Configurations..
+* Right click Program from the left menu, and select New from context menu
+* Provide a name for the configuration
+* In the Location field, enter the path to mvnDebug:
         (Windows)
             select Browse File System...
             Browse the the directory where you installed Maven
@@ -92,11 +92,12 @@ You can configure the project to run in debug mode
             this should give you the full path (assuming maven is installed and added to your PATH variable)
             copy the result to the location field
 
-        In the Working Directory field, select Browse Workspace...
-        Select the web project and hit OK
-        Under the Arguments field, type: clean jetty:run
-        Hit Apply and then Run
-    Now, go to Run -> Debug Configurations...
+* In the Working Directory field, select Browse Workspace...
+* Select the web project and hit OK
+* Under the Arguments field, type: clean jetty:run
+* Hit Apply and then Run
+
+Now, go to Run -> Debug Configurations...
         Right click Remote Java Application from left menu, and select New from context menu
         In the Project field, click Browse...
         Select the web project
