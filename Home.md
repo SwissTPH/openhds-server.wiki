@@ -2,69 +2,76 @@
 
 This page provides instructions for working with the OpenHDS source code with Eclipse.
 
-    Checkout the OpenHDS Source Code
-    Eclipse IDE Setup
-    Debugging with Eclipse
-    Database Access
+*         How to get the OpenHDS-server source code
+*         Eclipse IDE setup
+*         Debugging with Eclipse
+*         Database access
 
-**Checkout OpenHDS Source Code**
+**How to get the OpenHDS Source Code**
+
 Windows Host
-
-    Install a Git client, we recommend: msysgit
-        If you are not familiar with Git or version control systems (VCS), please take the time to review the Git documentation at http://git-scm.com/documentation
-    If you installed msysgit, open the Git Bash shell
-    Clone the OpenHDS core repository: git clone https://github.com/SwissTPH/openhds-server
+*         Install a Git client, e.g. [Git for Windows](http://git-scm.com/)
+*         If you are not familiar with Git, please take the time to review the documentation at http://git-scm.com/documentation
+*         Following installation, open the Git Bash shell
+*         Clone the OpenHDS server repository by typing: git clone https://github.com/SwissTPH/openhds-server
 
 **Prerequisite Software**
 
-    Install Java SE JDK 7
-        Make sure you install the JDKand not the JRE.
-        Run the installer
-        Set the JAVA_HOME environment variable to point to the root of the JDK installation
-            Navigate to Start -> Control Panel -> System -> Advanced, then click Environment Variables.
-            Under User Variables, click New
-            Use JAVA_HOME for Variable Name
-            Set Variable Value to the path of the JDK, by default it should be: C:\Program Files\Java\jdk1.7.0_01 (depending on which version of the JDK you install, the numbers may differ slightly)
-        Verify the environment variable was set by navigating to Start -> Run, then type: cmd
-        In the command prompt, type: echo %JAVA_HOME%
-            It should output the path that was placed in the Variable Value field
+Install Java SE JDK 7
 
- Microsoft Windows XP [Version 5.1.2600] (C) Copyright 1985-2001 Microsoft Corp.
+* Make sure you install the JDKand not the JRE.
+* Run the installer
+* Set the JAVA_HOME environment variable to point to the root of the JDK installation
+    * Navigate to Start -> Control Panel -> System -> Advanced, then click Environment Variables.
+    * Under User Variables, click New
+    * Use JAVA_HOME for Variable Name
+    * Set Variable Value to the path of the JDK, by default it should be: C:\Program Files\Java\jdk1.7.0_01 (depending on which version of the JDK you install, the numbers may differ slightly)
+        
+Verify the environment variable was set by navigating to Start -> Run, then type: cmd
+In the command prompt, type:
 
-C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 
+    echo %JAVA_HOME%
 
-    Install Maven (Last tested version was Maven 3.0.4)
-        Follow the installation instructions
-        Requires JAVA_HOME environment variable to be set
+It should output the path that was placed in the Variable Value field:
 
-**Configure database**
+    C:\Documents and Settings\User>echo %JAVA_HOME% C:\Program Files\Java\jdk1.7.0_01 
 
-Update the web/src/main/resources/database.properties file. The web/src/main/webapp/getting-started/database-configuration.pdf document documents this.
-Build project
+Install Maven (Last tested version was Maven 3.0.4)
+* Follow the [installation instructions](https://maven.apache.org/install.html) 
+* Requires JAVA_HOME environment variable to be set
 
-This extra step is sometimes necessary (and must sometimes be repeated) to solve dependency problems:
-close Eclipse
-run mvn clean install from the openhds repository root directory
-Run project directly with maven
+**Configure database propoerties**
 
-```
-navigate to the 'web' folder:
+Update the web/src/main/resources/database.properties file as described in the document web/src/main/webapp/getting-started/database-configuration.pdf.
 
-cd $OPENHDS_DIRECTORY cd web
-run in debug mode:
+**Build project**
 
-mvn jetty:run ```
+* Run
 
-Now open http://localhost:8080/openhds2/ in a web browser, and log in as admin (default password is test).
-Eclipse IDE Setup
+    mvn clean install
 
-Using an integrated development environment can speed things up significantly. Using an IDE such as Eclipse isn't strictly required, but it is highly recommended.
+from the openhds-server root directory
 
-    We recommend Eclipse IDE for Java Developers
-    Configure Eclipse Workspace for Maven ```
-    Make eclipse workspace aware of your local maven repository
+This step sometimes must be repeated at later stages to solve dependency problems.
 
-$ mvn eclipse:configure-workspace -Declipse.workspace= ``` Note: For details on the Maven Eclipse plugin, check out http://maven.apache.org/plugins/maven-eclipse-plugin/index.html * Import Projects into Eclipse * File -> Import -> Maven -> Existing Maven Projects * Browse and select the OpenHDS Folder you checked out the source code to * Uncheck copy projects into workspace * Verify all projects are checked and click Finish
+**Eclipse IDE Setup**
+
+Using an IDE such as Eclipse isn't strictly required, but it is highly recommended.
+
+* We recommend Eclipse IDE for Java Developers
+* Configure Eclipse Workspace for Maven
+* Make eclipse workspace aware of your local maven repository
+
+    mvn eclipse:configure-workspace -Declipse.workspace=""
+
+Note: For details on the Maven Eclipse plugin, check out http://maven.apache.org/plugins/maven-eclipse-plugin/index.html 
+
+* Import Projects into Eclipse
+* File -> Import -> Maven -> Existing Maven Projects
+* Browse and select the OpenHDS Folder you checked out the source code to
+* Uncheck copy projects into workspace
+* Verify all projects are checked and click Finish
+
 Debugging with Eclipse
 
 You can configure the project to run in debug mode
@@ -94,7 +101,8 @@ You can configure the project to run in debug mode
         Click Apply and then Debug
 
 This will start the web project in debug mode
-Database Access
+
+**Database Access**
 
 It's often helpful to have access to the database when you are developing to verify changes are working correctly. You have 2 options for looking at the database.
 
@@ -112,3 +120,9 @@ It's often helpful to have access to the database when you are developing to ver
     Change the JDBC URL to jdbc:h2:tcp://localhost/mem:openhds
     Hit Connect
     You should now be presented with the H2 Console
+
+Now open http://localhost:8080/openhds2/ in a web browser, and log in as admin (default password is test).
+
+
+***
+Adapted from https://code.google.com/archive/p/openhds/wikis/DeveloperGuide.wiki
