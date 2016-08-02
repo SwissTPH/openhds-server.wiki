@@ -108,22 +108,18 @@ This will start the web project in debug mode
 
 **Database Access**
 
-It's often helpful to have access to the database when you are developing to verify changes are working correctly. You have 2 options for looking at the database.
+It's often helpful to have access to the database when you are developing to verify changes are working correctly. We recommend you work with a MySQL database. You can configure the web project to use the MySQL database in the database.properties file, e.g.:
 
-1) You can configure the web project to use the MySQL database in the database.properties file. Then, you can use a tool like MySQL Workbench to look at the database.
+    dbDriver=com.mysql.jdbc.Driver
+    hibernateExport=update
+    dbUser=data
+    hibernateShowSql=false
+    dbUrl=jdbc:mysql://data-management.local/openhds?createDatabaseIfNotExist=true&amp;useEncoding=true&amp;characterEncoding=UTF-8
+    dbType=MYSQL
+    dbPass=data
+    hibernateDialect=org.hibernate.dialect.MySQL5InnoDBDialect
 
-2) You can use the H2 in-memory database, and the H2 console to interact with the database.
-
-* Download the H2 database zip from http://www.h2database.com/html/main.html
-* Unzip the contents
-* Open the folder where you unzipped the contents, you should see a bin folder
-* In the bin folder, double click the h2-1.x.xxx.jar file (x.xxx will be replaced by numbers)
-* In the OpenHDS web project folder, edit the file: src/main/resources/database.properties
-* Change the contents of the file to look like: dbDriver=org.h2.Driver hibernateExport=create dbUser=sa hibernateShowSql=true dbUrl=jdbc:h2:tcp://localhost/mem:openhds dbType=H2 dbPass= hibernateDialect=
-* Start the H2 console: On Windows, a Yellow icon will appear near the clock. Right click and select H2 Console
-* Change the JDBC URL to jdbc:h2:tcp://localhost/mem:openhds
-* Hit Connect
-* You should now be presented with the H2 Console
+Then, you can use a tool like MySQL Workbench to look at the database.
 
 Now open http://localhost:8080/openhds2/ in a web browser, and log in as admin (default password is test).
 
