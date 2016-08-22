@@ -40,10 +40,6 @@ Install Maven (Last tested version was Maven 3.3.9)
 * Follow the [installation instructions](https://maven.apache.org/install.html) 
 * Requires JAVA_HOME environment variable to be set
 
-**Configure database propoerties**
-
-Update the web/src/main/resources/database.properties file as described in the document web/src/main/webapp/getting-started/database-configuration.pdf.
-
 **Build project**
 
 * Run
